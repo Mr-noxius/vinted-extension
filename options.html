@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VintBoost Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; --bg:#0e1014; --panel:#181c24; --line:#2a3140; --text:#edf2f7; --muted:#93a0b1; --accent:#39c0b3; }
+    body { margin:0; font-family:Inter,sans-serif; background:var(--bg); color:var(--text); }
+    .wrap { max-width:860px; margin:0 auto; padding:28px; display:grid; gap:18px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:18px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    label { display:grid; gap:8px; font-size:14px; color:var(--muted); }
+    input, select { background:#0f1319; border:1px solid var(--line); color:var(--text); border-radius:12px; padding:12px; }
+    button { background:var(--accent); color:#031513; border:0; border-radius:12px; padding:12px 16px; font-weight:700; cursor:pointer; }
+    .note { font-size:13px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1 style="margin:0 0 8px;">VintBoost settings</h1>
+      <div class="note">Everything stays manual. This extension suggests, previews, and organizes.</div>
+    </div>
+    <div class="card grid">
+      <label>Profile name<input id="profileName" placeholder="Your name"></label>
+      <label>Reply tone<select id="tone"><option>friendly</option><option>firm</option><option>professional</option><option>casual</option></select></label>
+      <label>Margin target %<input id="marginTarget" type="number" min="0" max="100"></label>
+      <label>Reply language<select id="replyLanguage"><option>English</option><option>Dutch</option><option>French</option><option>German</option></select></label>
+    </div>
+    <div class="card">
+      <button id="saveBtn">Save settings</button>
+      <span id="status" class="note" style="margin-left:12px;"></span>
+    </div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
